@@ -46,7 +46,7 @@ public final class NodeActivity extends Activity {
         for(String line:lines){String value=line.trim();if(value.isEmpty())continue;try{NodeUriParser.parse(value);if(!links.contains(value)&&!accepted.contains(value))accepted.add(value);}catch(Exception e){rejected++;}}
         if(accepted.isEmpty()){status.setText(rejected>0?"没有可保存的有效节点。请检查链接格式和协议参数。":"这些节点已存在。");return;}
         ArrayList<String> next=new ArrayList<>(links);next.addAll(accepted);
-        try{NodeVault.save(this,next);links=next;input.setText("");status.setText("已加密保存 "+accepted.size()+" 个节点"+(rejected>0+"": ""));render();}
+        try{NodeVault.save(this,next);links=next;input.setText("");status.setText("已加密保存 "+accepted.size()+" 个节点"+(rejected>0?"，跳过 "+rejected+" 条无效链接":""));render();}
         catch(Exception e){status.setText("保存失败。节点未被添加到列表。");}
     }
     private void render(){
