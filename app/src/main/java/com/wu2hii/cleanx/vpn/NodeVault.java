@@ -36,7 +36,7 @@ public final class NodeVault {
     }
     public static synchronized void save(Context c,ArrayList<String> links)throws Exception{
         StringBuilder plain=new StringBuilder();
-        for(String link:links){if(link==null||link.indexOf('\\n')>=0||link.indexOf('\\r')>=0)throw new IllegalArgumentException("Invalid node record");if(plain.length()>0)plain.append('\\n');plain.append(link);}
+        for(String link:links){if(link==null||link.indexOf('\n')>=0||link.indexOf('\r')>=0)throw new IllegalArgumentException("Invalid node record");if(plain.length()>0)plain.append('\n');plain.append(link);}
         Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding");
         cipher.init(Cipher.ENCRYPT_MODE,key());
         byte[] iv=cipher.getIV(),encrypted=cipher.doFinal(plain.toString().getBytes(StandardCharsets.UTF_8));
