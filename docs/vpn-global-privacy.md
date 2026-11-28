@@ -1,33 +1,51 @@
-# VPN feature: global routing and privacy requirements
+# Aura VPN — implementation and privacy status
 
-This checklist contains no user node, subscription URL, UUID, password, or server credentials.
+This document contains no node URLs, UUIDs, passwords, or subscription credentials.
 
-## Scope
-- Android VPN service with VLESS (WebSocket + TLS) and Hysteria2 support.
-- Global routing by default: route all eligible IPv4 and IPv6 traffic through the tunnel. Per-app and LAN bypass are explicit opt-ins.
-- DNS goes through the tunnel by default. Avoid system-resolver fallback while connected unless the user explicitly enables it.
-- Handle IPv6 deliberately: route it through the core or block it inside the VPN interface; never leak it outside accidentally.
-- Use Android VPN consent, foreground notification, and reconnect behavior.
+## Implemented
 
-## Privacy and security
-- Node/subscription configuration stays in app-private storage. Never put credentials in source, assets, logs, analytics, crash reports, screenshots, or CI artifacts.
-- No telemetry or advertising SDK; no remote configuration endpoint.
-- Treat import/share links as secrets. Redact credentials and query values from logs and errors.
-- TLS certificate validation remains enabled. Reject allowInsecure=1 / insecure=1; never weaken verification to make a node connect.
-- Encrypt stored credentials with Android Keystore-backed encryption and exclude sensitive config from Android backup.
-- Subscription refresh is user-triggered or clearly configurable; require HTTPS and never send credentials to unrelated hosts.
-- Do not read clipboard continuously. Only inspect it when the user explicitly taps Import from clipboard.
-- Explain Android Always-on VPN and Block connections without VPN as the user-controlled kill switch; behavior can vary by ROM.
+- Dedicated Aura VPN launcher screen with custom icon, animated connection orb, connection state, node navigation, privacy guidance, and access to the existing toolbox.
+- Android `VpnService` foreground service.
+- Global IPv4 and IPv6 routes installed by Android; Xray TUN inbound consumes the VPN file descriptor.
+- Xray/libXray engine pinned to upstream release `v26.11.9`. CI verifies the official Android release ZIP SHA-256 before use.
+- VLESS WebSocket + TLS and Hysteria2 TLS outbound config generation.
+- Hysteria2 certificate pin normalization (hex/Base64 to Xray's SHA-256 hex format) and Salamander UDP FinalMask support.
+- Android socket protection for Xray outbound sockets and protected Go DNS resolver.
+- Node import, selection, and deletion. Share links are stored locally using AES-GCM with an Android Keystore key; Android backup is disabled.
+- Xray log level set to `none`; no analytics or advertising SDK has been added.
+- Debug build and parser/config regression tests run in GitHub Actions.
 
-## Global mode behavior
-- Global means all eligible device app traffic is captured by the VPN interface, including DNS and IPv6.
-- Per-app exclusions and LAN bypass are opt-in and clearly displayed.
-- If tunnel establishment fails, show disconnected and do not claim protection is active.
-- Show a persistent notification while connected and a one-tap disconnect action.
+## Supported node formats
 
-## Parser
-- NodeUriParser is a pure parser for VLESS WebSocket + TLS and Hysteria2 links. It validates required fields, ports, and insecure TLS flags; it does not connect to servers.
-- Treat its credential and parameters as secrets and never log them.
+- VLESS: WebSocket transport with TLS, required SNI/Host/path metadata.
+- Hysteria2 / HY2: TLS with SNI, optional SHA-256 certificate pin and Salamander obfuscation.
+- Hysteria2 defaults to port 443 when omitted.
+- Unsupported transports and insecure TLS options are rejected rather than silently weakened.
 
-## Not yet implemented
-The parser is the first isolated component. A production tunnel still requires a vetted proxy core with Android integration, VPN service adapter, routing/DNS policy, encrypted local storage, UI, and device leak testing. Do not publish a release APK as a working VPN until these parts and leak tests pass.
+## Global routing and DNS
+
+- Android `VpnService.Builder` installs default IPv4 and IPv6 routes.
+- DNS server addresses are assigned to the VPN interface and are covered by the default routes.
+- Xray's TUN inbound routes captured traffic to the selected proxy outbound.
+- Xray's own outbound sockets are protected from recirculating into the VPN.
+- For system-level kill-switch protection, users can enable **Always-on VPN** and **Block connections without VPN** in Android VPN settings. The app opens that settings page; Android/ROM policy controls the final lockdown behavior.
+
+## Privacy
+
+- No node credentials or share links are committed to the repository or included in CI artifacts.
+- No raw node URI or core error log is surfaced in app status.
+- Node data is encrypted at rest with AES-GCM; the key is held by Android Keystore.
+- App backup is disabled to avoid exporting local node data.
+- No telemetry, ads, or background clipboard access.
+
+## Verification status
+
+- `gradle testDebugUnitTest assembleDebug` completed successfully in GitHub Actions.
+- A debug APK artifact was produced by the successful workflow run.
+- **A real Android device has not been available for end-to-end tunnel, DNS/IPv6 leak, network handover, and Always-on/lockdown testing.** Do not label the build production-ready until those tests pass on a physical device with valid, rotated node credentials.
+
+## Build
+
+The development workflow downloads the official libXray Android AAR at the pinned version and checks its published SHA-256. It then runs parser/config tests and assembles the debug APK. The AAR is not committed to the repository.
+
+Never add user node links, UUIDs, passwords, or subscription URLs to the repository, screenshots, logs, or build artifacts.
