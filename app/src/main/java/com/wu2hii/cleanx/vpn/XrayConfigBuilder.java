@@ -20,7 +20,7 @@ public final class XrayConfigBuilder {
         return result.toString();
     }
     public static String build(NodeUriParser.Node node)throws Exception{
-        JSONObject root=new JSONObject();
+        JSONObject root=new JSONObject();\n        JSONObject log=new JSONObject();log.put("loglevel","none");root.put("log",log);
         JSONObject inbound=new JSONObject();inbound.put("tag","tun-in");inbound.put("protocol","tun");inbound.put("port",0);
         JSONObject tun=new JSONObject();tun.put("mtu",1500);inbound.put("settings",tun);
         JSONArray inbounds=new JSONArray();inbounds.put(inbound);root.put("inbounds",inbounds);
