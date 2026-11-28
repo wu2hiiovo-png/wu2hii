@@ -49,6 +49,7 @@ public final class NodeUriParser {
 
         String server = uri.getHost();
         int port = uri.getPort();
+        if (port < 0 && protocol == Protocol.HYSTERIA2) port = 443;
         if (server == null || server.isEmpty() || port < 1 || port > 65535)
             throw new IllegalArgumentException("服务器地址或端口无效");
 
