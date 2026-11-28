@@ -15,7 +15,8 @@ public class XrayConfigBuilderTest {
         assertEquals("proxy",root.getJSONObject("routing").getJSONArray("rules").getJSONObject(0).getString("outboundTag"));
     }
     @Test public void preservesHysteriaCertificatePin()throws Exception{
-        String pin="AA".repeat(32);\n        NodeUriParser.Node node=NodeUriParser.parse("hysteria2://secret@example.com:443?security=tls&sni=example.com&pinSHA256="+pin+"#H");
+        String pin="AA".repeat(32);
+        NodeUriParser.Node node=NodeUriParser.parse("hysteria2://secret@example.com:443?security=tls&sni=example.com&pinSHA256="+pin+"#H");
         JSONObject root=new JSONObject(XrayConfigBuilder.build(node));
         JSONObject outbound=root.getJSONArray("outbounds").getJSONObject(0);
         assertEquals("hysteria",outbound.getString("protocol"));
