@@ -77,7 +77,7 @@ public final class VpnActivity extends Activity {
         LinearLayout card=new LinearLayout(this);card.setOrientation(1);card.setPadding(dp(17),dp(16),dp(17),dp(16));card.setBackground(shape(surface,23,0x263b5275));
         LinearLayout line=new LinearLayout(this);line.setGravity(Gravity.CENTER_VERTICAL);
         View dot=new View(this);dot.setBackground(shape(0xffffc16e,8,0));line.addView(dot,new LinearLayout.LayoutParams(dp(7),dp(7)));
-        status=label("  Ready for secure setup",13,text);line.addView(status,new LinearLayout.LayoutParams(0,-2,1));
+        status=label("  Ready for secure setup",13,text);line.addView(status,new LinearLayout.LayoutParams(0,-2,1));try{java.util.ArrayList<String> saved=com.wu2hii.cleanx.vpn.NodeVault.load(this);int selected=getSharedPreferences("vpn_ui",MODE_PRIVATE).getInt("selected_node",-1);if(selected>=0&&selected<saved.size()){com.wu2hii.cleanx.vpn.NodeUriParser.Node node=com.wu2hii.cleanx.vpn.NodeUriParser.parse(saved.get(selected));status.setText("  Selected: "+node.name);}}catch(Exception ignored){}
         TextView tag=label("OFF",9,0xffffc16e);tag.setPadding(dp(9),dp(5),dp(9),dp(5));tag.setBackground(shape(0x22ffc16e,10,0));line.addView(tag);
         card.addView(line);
         TextView info=label("Choose an exit location and configure your connection.",11,muted);info.setPadding(0,dp(11),0,0);card.addView(info);
