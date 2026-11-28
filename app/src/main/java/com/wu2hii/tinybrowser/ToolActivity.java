@@ -76,6 +76,7 @@ public class ToolActivity extends Activity implements SensorEventListener {
     void heading(String name,String desc){TextView title=text(name,27);title.setTypeface(null,Typeface.BOLD);title.setPadding(0,dp(22),0,dp(7));root.addView(title);TextView info=text(desc,13);info.setTextColor(0xffa9bfd9);info.setPadding(0,0,0,dp(18));root.addView(info);}
     void showTool(){
         switch(tool==null?"":tool){
+            case "vpn": startActivity(new Intent(this,VpnActivity.class)); finish(); break;
             case "device":heading("设备信息","设备基本信息与存储概览");deviceInfo();break;
             case "network":heading("网络工具","查看本机网络、查询 DNS，并手动测试连通性与下载速度。测速会产生少量网络流量。");networkTools();break;
             case "clean":heading("CleanX 文件清理","所有候选文件默认不勾选，必须由你逐项选择并二次确认。");Button clean=button("打开 CleanX 扫描",true);root.addView(clean);clean.setOnClickListener(v->startActivity(new Intent(this,MainActivity.class)));break;
