@@ -30,6 +30,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Download verified libXray Android engine
+        run: |
+          set -euo pipefail
+          ZIP="$RUNNER_TEMP/libxray-android.zip"
+          curl -fL --retry 3 "https://github.com/XTLS/libXray/releases/download/v26.11.9/libxray-android.zip" -o "$ZIP"
+          echo "1b1aa12124a7112af983a6cea74c77f27aadc6b650acf3c5a57019619ba9fa48  $ZIP" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/libxray-unpacked" app/libs
+          unzip -q "$ZIP" -d "$RUNNER_TEMP/libxray-unpacked"
+          AAR="$(find "$RUNNER_TEMP/libxray-unpacked" -type f -name libXray.aar -print -quit)"
+          test -n "$AAR"
+          cp "$AAR" app/libs/libXray.aar
       - name: Run parser regression tests and compile debug APK
         run: gradle testDebugUnitTest assembleDebug
       - name: Upload development APK
