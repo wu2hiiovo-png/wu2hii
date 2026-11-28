@@ -52,7 +52,7 @@ public final class AuraVpnService extends VpnService {
             core.installProtectedDns("1.1.1.1:53");
             core.start(root.toString());
             publish(true,"Tunnel active · global routing");
-            updateNotification(notification("Aura VPN","Connected · Global traffic is routed"));
+            NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);if(nm!=null)nm.notify(NOTIFICATION_ID,notification("Aura VPN","Connected · Global traffic is routed"));
         }catch(Exception e){
             stopTunnel();
             publish(false,"Connection failed · "+safeReason(e));
