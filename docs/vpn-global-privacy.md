@@ -41,7 +41,7 @@ This document contains no node URLs, UUIDs, passwords, or subscription credentia
 ## Verification status
 
 - `gradle testDebugUnitTest assembleDebug` completed successfully in GitHub Actions.
-- A debug APK artifact was produced by the successful workflow run.
+- ABI-specific debug APK artifacts are produced by the workflow (arm64-v8a, armeabi-v7a, and x86_64). The arm64-v8a APK is the recommended build for modern Android phones.
 - **A real Android device has not been available for end-to-end tunnel, DNS/IPv6 leak, network handover, and Always-on/lockdown testing.** Do not label the build production-ready until those tests pass on a physical device with valid, rotated node credentials.
 
 ## Build
