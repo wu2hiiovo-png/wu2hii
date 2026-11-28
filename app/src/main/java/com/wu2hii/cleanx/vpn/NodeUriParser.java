@@ -106,7 +106,7 @@ public final class NodeUriParser {
     }
 
     private static String decode(String value) {
-        try { return URLDecoder.decode(value, "UTF-8"); }
+        try { return URLDecoder.decode(value.replace("+", "%2B"), "UTF-8"); }
         catch (java.io.UnsupportedEncodingException impossible) {
             throw new IllegalStateException("UTF-8 不可用");
         }
