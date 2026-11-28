@@ -2,7 +2,6 @@ package com.wu2hii.cleanx.vpn;
 
 import java.net.URI;
 import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -107,6 +106,9 @@ public final class NodeUriParser {
     }
 
     private static String decode(String value) {
-        return URLDecoder.decode(value, StandardCharsets.UTF_8);
+        try { return URLDecoder.decode(value, "UTF-8"); }
+        catch (java.io.UnsupportedEncodingException impossible) {
+            throw new IllegalStateException("UTF-8 不可用");
+        }
     }
 }
