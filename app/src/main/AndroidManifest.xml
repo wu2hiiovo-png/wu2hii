@@ -3,13 +3,13 @@
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-  <application android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="wu2hii Toolbox" android:allowBackup="false">
+  <application android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="Aura VPN" android:icon="@drawable/ic_aura_vpn" android:roundIcon="@drawable/ic_aura_vpn" android:allowBackup="false">
     <service android:name=".AuraVpnService" android:permission="android.permission.BIND_VPN_SERVICE" android:exported="true" android:foregroundServiceType="specialUse">
       <intent-filter><action android:name="android.net.VpnService" /></intent-filter>
       <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Encrypted device-wide VPN tunnel" />
     </service>
     <activity android:name=".NodeActivity" android:exported="false" />
-    <activity android:name=".VpnActivity" android:exported="false" />
+    <activity android:name=".VpnActivity" android:exported="true">\n      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>\n    </activity>
     <activity android:name=".ToolActivity" android:exported="false" />
     <activity android:name=".MainActivity" android:exported="false" />
     <activity android:name=".DashboardActivity" android:exported="true">
