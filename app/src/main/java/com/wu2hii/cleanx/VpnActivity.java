@@ -1,6 +1,7 @@
 package com.wu2hii.cleanx;
 
 import android.app.*;
+import android.net.VpnService;
 import android.os.*;
 import android.graphics.*;
 import android.graphics.drawable.GradientDrawable;
