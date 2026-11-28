@@ -30,8 +30,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Compile debug APK
-        run: gradle assembleDebug
+      - name: Run parser regression tests and compile debug APK
+        run: gradle testDebugUnitTest assembleDebug
       - name: Upload development APK
         uses: actions/upload-artifact@v4
         with:
