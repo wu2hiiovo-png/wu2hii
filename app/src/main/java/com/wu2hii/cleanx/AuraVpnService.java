@@ -57,11 +57,7 @@ public final class AuraVpnService extends VpnService {
             stopForeground(true);stopSelf();
         }
     }
-    private String safeReason(Exception e){
-        String s=e.getMessage();if(s==null||s.trim().isEmpty())return e.getClass().getSimpleName();
-        // Do not surface config text, credentials, or raw native logs.
-        return s.length()>100?s.substring(0,100):s;
-    }
+    private String safeReason(Exception e){return "Core error ("+e.getClass().getSimpleName()+")";}
     private void stopTunnel(){
         if(stopping)return;stopping=true;
         try{if(core!=null)core.stop();}catch(Exception ignored){}
@@ -85,7 +81,7 @@ public final class AuraVpnService extends VpnService {
         Intent stop=new Intent(this,AuraVpnService.class);stop.setAction(ACTION_STOP);
         PendingIntent pi=PendingIntent.getService(this,NOTIFICATION_ID,stop,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder nb=Build.VERSION.SDK_INT>=26?new Notification.Builder(this,"aura_vpn"):new Notification.Builder(this);
-        nb.setContentTitle(title).setContentText(message).setSmallIcon(android.R.drawable.stat_sys_warning).setOngoing(true).setOnlyAlertOnce(true).addAction(new Notification.Action.Builder(null,"Disconnect",pi).build());
+        nb.setContentTitle(title).setContentText(message).setSmallIcon(android.R.drawable.stat_sys_warning).setOngoing(true).setOnlyAlertOnce(true).addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel,"Disconnect",pi).build());
         return nb.build();
     }
     private void startForegroundCompat(Notification n){
