@@ -102,7 +102,7 @@ public final class VpnActivity extends Activity {
     private void bottomNav(){
         LinearLayout nav=new LinearLayout(this);nav.setGravity(Gravity.CENTER);nav.setPadding(dp(5),dp(5),dp(5),dp(5));nav.setBackground(shape(0xff111b2d,24,0x263b5275));
         String[] items={"⌂  Home","◎  Locations","⚙  Settings"};
-        for(int i=0;i<items.length;i++){final int index=i;TextView item=label(items[i],11,i==0?text:muted);item.setGravity(Gravity.CENTER);item.setPadding(0,dp(13),0,dp(13));if(i==0)item.setBackground(shape(0xff26365c,19,0));nav.addView(item,new LinearLayout.LayoutParams(0,-2,1));item.setOnClickListener(v->{if(index==0)return;new AlertDialog.Builder(this).setTitle(index==1?"Locations":"Settings").setMessage("This section will be enabled with the VPN engine and node manager integration.").setPositiveButton("OK",null).show();});}
+        for(int i=0;i<items.length;i++){final int index=i;TextView item=label(items[i],11,i==0?text:muted);item.setGravity(Gravity.CENTER);item.setPadding(0,dp(13),0,dp(13));if(i==0)item.setBackground(shape(0xff26365c,19,0));nav.addView(item,new LinearLayout.LayoutParams(0,-2,1));item.setOnClickListener(v->{if(index==0)return;if(index==1){startActivity(new Intent(this,NodeActivity.class));return;}new AlertDialog.Builder(this).setTitle("Privacy settings").setMessage("Global routing, DNS handling, IPv6 policy and Android lockdown will be exposed here when the VPN service is integrated.").setPositiveButton("OK",null).show();});}
         LinearLayout.LayoutParams np=new LinearLayout.LayoutParams(-1,-2);np.topMargin=dp(22);root.addView(nav,np);
     }
     @Override protected void onDestroy(){if(orb!=null)orb.stop();super.onDestroy();}
