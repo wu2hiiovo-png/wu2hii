@@ -10,6 +10,16 @@ android {
         versionCode 16
         versionName '4.1.0'
     }
+
+    // Keep native Go engine APKs manageable; deliver per-ABI installers.
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+            universalApk false
+        }
+    }
 }
 
 // Prismal 1.0.8 currently requests AndroidX Core 1.17.0,
