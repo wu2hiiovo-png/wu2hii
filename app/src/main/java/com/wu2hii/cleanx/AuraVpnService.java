@@ -33,6 +33,7 @@ public final class AuraVpnService extends VpnService {
         return START_NOT_STICKY;
     }
     private synchronized void startTunnel(String config){
+        if(stopping){starting=false;return;}
         try{
             Builder b=new Builder().setSession("Aura VPN").setMtu(1500);
             b.addAddress("10.255.0.1",32);
@@ -41,7 +42,6 @@ public final class AuraVpnService extends VpnService {
             b.addRoute("::",0);
             b.addDnsServer("1.1.1.1");
             b.addDnsServer("2606:4700:4700::1111");
-            if(Build.VERSION.SDK_INT>=29)b.setMetered(false);
             tunnel=b.establish();
             if(tunnel==null)throw new IllegalStateException("Android did not establish the VPN interface");
             JSONObject root=new JSONObject(config);
