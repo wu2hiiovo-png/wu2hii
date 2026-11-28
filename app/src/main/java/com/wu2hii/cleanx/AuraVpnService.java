@@ -18,13 +18,15 @@ public final class AuraVpnService extends VpnService {
     private static final int NOTIFICATION_ID=4701;
     private ParcelFileDescriptor tunnel;
     private XrayCoreBridge core;
-    private volatile boolean stopping=false;\n    private boolean starting=false;
+    private volatile boolean stopping=false;
+    private boolean starting=false;
 
     @Override public void onCreate(){super.onCreate();createChannel();}
     @Override public int onStartCommand(Intent intent,int flags,int startId){
         if(intent!=null&&ACTION_STOP.equals(intent.getAction())){stopTunnel();return START_NOT_STICKY;}
         if(intent==null||!ACTION_START.equals(intent.getAction())){stopSelf();return START_NOT_STICKY;}
-        synchronized(this){if(starting||tunnel!=null||core!=null)return START_STICKY;starting=true;stopping=false;}\n        String config=intent.getStringExtra(EXTRA_CONFIG);
+        synchronized(this){if(starting||tunnel!=null||core!=null)return START_STICKY;starting=true;stopping=false;}
+        String config=intent.getStringExtra(EXTRA_CONFIG);
         if(config==null||config.isEmpty()){publish(false,"Missing connection configuration");stopSelf();return START_NOT_STICKY;}
         startForegroundCompat(notification("Aura VPN","Preparing encrypted tunnel…"));
         new Thread(()->startTunnel(config),"AuraVpnStart").start();
@@ -55,7 +57,7 @@ public final class AuraVpnService extends VpnService {
             stopTunnel();
             publish(false,"Connection failed · "+safeReason(e));
             stopForeground(true);stopSelf();
-        }
+        }finally{starting=false;}
     }
     private String safeReason(Exception e){return "Core error ("+e.getClass().getSimpleName()+")";}
     private synchronized void stopTunnel(){
